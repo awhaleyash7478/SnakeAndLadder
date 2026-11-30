@@ -1,3 +1,4 @@
+package app;
 import java.util.Scanner;
 
 import gameLogic.GameBoard;
@@ -9,14 +10,18 @@ public class UserRegistration
     {
         this.sc=sc;
     }
-    String name;
-  public void registerUser()
+    
+    
+    private String name;
+ 
+    public String registerUser()
   {
      int ch=0;
 
     System.out.println("----------Snake & Ladder------------");
     System.out.print("\nEnter your name: ");
     name=sc.nextLine();
+    System.out.println("name: "+name);
    while (true) {
     
    
@@ -30,12 +35,12 @@ public class UserRegistration
     }
        if(ch==1)
        {
-       GameBoard gameObj=new GameBoard();
+       GameBoard gameObj=new GameBoard(sc);
        gameObj.GameBoard();
         
        }else if(ch==2)
        {
-        return ;
+        return name ;
        }else 
        {
         System.out.println("Pls enter the valid choice");
@@ -45,7 +50,7 @@ public class UserRegistration
 }
 
 
-   
+   return  name;
 
 
   }

@@ -1,6 +1,15 @@
 package gameLogic;
 
+import java.util.Scanner;
+
+import startGame.StartGame;
+
 public class GameBoard {
+    Scanner sc;
+    public GameBoard(Scanner sc)
+    {
+        this.sc=sc;
+    }
 
     public void GameBoard()
     {
@@ -48,7 +57,7 @@ public class GameBoard {
         }
                         
                System.out.println("+------+------+------+------+------+------+------+------+------+------+");
-              
+            
             
     }
 
