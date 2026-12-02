@@ -70,7 +70,7 @@ HashSet<Integer> snakeStart = new HashSet<>(Arrays.asList(27, 40, 43, 54, 66, 89
 
             System.out.println("+------+------+------+------+------+------+------+------+------+------+");
             for( int j=1;j<=10;j++) {
-                if(compRes==randNum && compRes!=0 && randNum!=0)
+                if(compRes==count && randNum==count)
                 {
                     System.out.print("| " + val1 + " " + val2 + "  ");
 
