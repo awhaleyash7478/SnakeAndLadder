@@ -1,5 +1,6 @@
 package gameLogic;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Scanner;
@@ -8,7 +9,7 @@ import startGame.StartGame;
 
 public class GameBoard {
     Scanner sc;
-    public GameBoard(Scanner sc)
+     public GameBoard(Scanner sc)
     {
         this.sc=sc;
     }
@@ -16,100 +17,175 @@ public class GameBoard {
     HashSet<Integer> ladderStart = new HashSet<>(Arrays.asList(4, 13, 33, 42, 50, 62, 74));
 
 HashSet<Integer> snakeStart = new HashSet<>(Arrays.asList(27, 40, 43, 54, 66, 89, 99));
-    
+    HashSet<Integer> ladderEnd = new HashSet<>(Arrays.asList(25, 46, 49, 63, 69, 81, 92));
 
-    public void GameBoard()
+    HashSet<Integer> snakeEnd = new HashSet<>(Arrays.asList(5, 3, 18, 31, 45, 53, 41));
+
+    public void GameBoard(int ranNum,int compRes)
     {
-        
+        int randNum=ranNum;
+
+
+
+        if((snakeStart.contains(randNum) || ladderStart.contains(randNum)))
+        {
+            randNum= new CalculateMoves().calculateMoves(randNum,compRes);
+
+
+
+        }else if((snakeStart.contains(compRes))||(ladderStart.contains(compRes)))
+        {
+            compRes= new CalculateMoves().calculateMoves(randNum,compRes);
+
+
+        }
+
+
+        System.out.println("hey yash  we are: "+randNum);
+        System.out.println("computer: "+compRes);
+
+
+
+
+
+
+
+
         int count=100;
+        char val1='X';
+        char val2='O';
+
         System.out.println("\n[End]");
         for(int i=1;i<=10;i++)
         {
-       
+//            System.out.println("count: "+count);
+
+
+
              if(count<=10)
                 {
                     count=1;
-                     
+
                 }
-                
+
             System.out.println("+------+------+------+------+------+------+------+------+------+------+");
-            for( int j=1;j<=10;j++)
-            {
-                
-                 if(count==10)
+            for( int j=1;j<=10;j++) {
+                if(compRes==randNum && compRes!=0 && randNum!=0)
                 {
-                    System.out.print("| "+count+"   ");
-                 break;   
-                }
-                if(count==100)
-                {
-                    System.out.print("| "+count+"  ");
-                }
-                else if(count<10)
-                {
-                     if(count==1)
-                {
-                    char val1='X';
-                    char val2='O';
-                    System.out.print("| "+val1+" "+val2+"  ");
-                   
+                    System.out.print("| " + val1 + " " + val2 + "  ");
+
                     count++;
 
-                }
-                else 
+
+                }else if(compRes==count)
                 {
-                    if(snakeStart.contains(count))
-                {
-                        System.out.print("| "+count+"S  ");
+
+
+                    System.out.print("|  " + val2 + "   ");
+                    if (count > 10) {
+                        count--;
+                    } else {
+
                         count++;
-                  
-                        
+                    }
 
-                }else if(ladderStart.contains(count)) 
-                {
-                        System.out.print("| "+count+"L   ");
-                  count++;
-                      
-                }else 
-                {
-                    System.out.print("|  "+count+"   ");
-                    count++;
-                  
-                }
-                     
-                    
-                }   
-                }
-                else 
-                {
-                    if(snakeStart.contains(count))
-                {
-                        System.out.print("| "+count+"S  ");
-                                          
+                }else if (randNum == count) {
 
-                }else if(ladderStart.contains(count)) 
+                    System.out.print("|  " + val1 + "   ");
+                    if (count > 10) {
+                        count--;
+                    } else {
+
+                        count++;
+                    }
+
+
+
+
+                } else if(count!=randNum)
                 {
-                        System.out.print("| "+count+"L  ");
-                  
-                      
-                }else 
-                {
-                System.out.print("| "+count+"   ");
+
+                    if (count == 10) {
+                        System.out.print("| " + count + "   ");
+                        break;
+                    }
+                if (count == 100) {
+                    System.out.print("| " + count + "  ");
+                } else if (count < 10) {
+                    if (count == 1) {
+                        if(randNum!=0 ||compRes!=0) {
+
+                            System.out.print("|  " + count + "   ");
+                            count++;
+
+                        }else {
+
+
+                            System.out.print("| " + val1 + " " + val2 + "  ");
+
+                            count++;
+
+                        }
+                    } else {
+                        if (snakeStart.contains(count) || snakeEnd.contains(count)) {
+                            System.out.print("|  " + count + "S  ");
+                            count++;
+
+
+                        } else if (ladderStart.contains(count) || ladderEnd.contains(count)) {
+                            System.out.print("|  " + count + "L  ");
+                            count++;
+
+                        } else {
+                            System.out.print("|  " + count + "   ");
+                            count++;
+
+                        }
+
+
+                    }
+                } else {
+                    if (snakeStart.contains(count) || snakeEnd.contains(count)) {
+                        System.out.print("| " + count + "S  ");
+
+
+                    } else if (ladderStart.contains(count) || ladderEnd.contains(count)) {
+                        System.out.print("| " + count + "L  ");
+
+
+                    } else {
+
+                        System.out.print("| " + count + "   ");
+                    }
                 }
+                if (count > 10) {
+                    count--;
                 }
-                if(count>10)
-               {
-                count--;
             }
         }
-      
+
             System.out.println("|");
         }
-        
-                        
+
+
                System.out.println("+------+------+------+------+------+------+------+------+------+------+");
-            
+
              System.out.println("[Start]\n");
+
+
+             if(ladderEnd.contains(randNum)||ladderEnd.contains(compRes))
+             {
+
+                 System.out.println("----------------------------------------");
+                 System.out.println("            Hurrah...!");
+                 System.out.println("----------------------------------------");
+             }else if(snakeStart.contains(randNum)||snakeStart.contains(compRes))
+
+             {
+                 System.out.println("----------------------------------------");
+                 System.out.println( "            Oops...!");
+                 System.out.println("----------------------------------------");
+             }
     }
 
 }

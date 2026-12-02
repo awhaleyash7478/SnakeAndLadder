@@ -3,16 +3,16 @@ import java.util.Random;
 
 public class Dice {
     int ranNum=0;
-    public void rollDice()
+    public int rollDice()
     {
         Random random =new Random();
         
        ranNum= random.nextInt(6)+1;
        System.out.println("random: "+ranNum);
        generatePattern();
-    
+    return ranNum;
 }
-public void generatePattern()
+public void  generatePattern()
 {
     if(ranNum==1)
     {
@@ -62,7 +62,9 @@ System.out.println("| *   * |");
 System.out.println(" ------- ");
 
     }
+
     
 }
+
 
 }

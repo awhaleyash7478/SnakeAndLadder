@@ -37,7 +37,7 @@ public class UserRegistration
        {
         System.out.println("-------------\nYour Symbol: X\n-------------");
        GameBoard gameObj=new GameBoard(sc);
-       gameObj.GameBoard();
+       gameObj.GameBoard(0,0);
         
        }else if(ch==2)
        {
