@@ -10,6 +10,9 @@ public class Dice {
        ranNum= random.nextInt(6)+1;
        System.out.println("random: "+ranNum);
        generatePattern();
+
+
+
     return ranNum;
 }
 public void  generatePattern()

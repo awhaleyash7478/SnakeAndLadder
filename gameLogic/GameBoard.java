@@ -13,6 +13,8 @@ public class GameBoard {
     {
         this.sc=sc;
     }
+    int randNum=0;
+     int compRes=0;
 
     HashSet<Integer> ladderStart = new HashSet<>(Arrays.asList(4, 13, 33, 42, 50, 62, 74));
 
@@ -20,29 +22,64 @@ HashSet<Integer> snakeStart = new HashSet<>(Arrays.asList(27, 40, 43, 54, 66, 89
     HashSet<Integer> ladderEnd = new HashSet<>(Arrays.asList(25, 46, 49, 63, 69, 81, 92));
 
     HashSet<Integer> snakeEnd = new HashSet<>(Arrays.asList(5, 3, 18, 31, 45, 53, 41));
-
-    public void GameBoard(int ranNum,int compRes)
+int counter=2;
+    public int GameBoard(int ranNum,int compres)
     {
-        int randNum=ranNum;
 
 
 
-        if((snakeStart.contains(randNum) || ladderStart.contains(randNum)))
+
+
+
+        if((snakeStart.contains(ranNum) || ladderStart.contains(ranNum)))
         {
-            randNum= new CalculateMoves().calculateMoves(randNum,compRes);
+            randNum= new CalculateMoves().calculateMoves(ranNum,compres);
 
 
 
-        }else if((snakeStart.contains(compRes))||(ladderStart.contains(compRes)))
+        }else if((snakeStart.contains(compres))||(ladderStart.contains(compres)))
         {
-            compRes= new CalculateMoves().calculateMoves(randNum,compRes);
+            compRes= new CalculateMoves().calculateMoves(ranNum,compres);
+
 
 
         }
 
+        if(counter%2==0) {
+//            System.out.println("Before addition: " + randNum);
+//            System.out.println("Incoming dice value: " + ranNum);
 
-        System.out.println("hey yash  we are: "+randNum);
-        System.out.println("computer: "+compRes);
+            randNum += ranNum;
+            if(ranNum==100)
+            {
+                System.out.println("-----------------------------");
+                System.out.println("You are the Winner");
+                System.out.println("-----------------------------");
+                return 1;
+            }
+            counter++;
+        }else
+        {
+
+            compRes+=compres;
+
+            if(compres==100)
+            {
+                System.out.println("-----------------------------");
+
+                System.out.println("Computer is the winner");
+
+                System.out.println("-----------------------------");
+                return 1;
+            }
+            counter++;
+        }
+
+
+
+
+//        System.out.println("hey yash  we are: "+randNum);
+//      System.out.println("computer: "+compRes);
 
 
 
@@ -186,6 +223,7 @@ HashSet<Integer> snakeStart = new HashSet<>(Arrays.asList(27, 40, 43, 54, 66, 89
                  System.out.println( "            Oops...!");
                  System.out.println("----------------------------------------");
              }
+             return  0;
     }
 
 }

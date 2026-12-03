@@ -18,9 +18,9 @@ public class StartGame {
         this.name=name;
     }
     
-     
-   
-      
+     GameBoard gameBoard=new GameBoard(sc);
+
+
     public void   play()
     {
       
@@ -28,7 +28,7 @@ public class StartGame {
         int counter=2;
         int ranNum=0;
      int compRes=0;
-      
+      int num=0;
      while(true) {
 
 
@@ -40,9 +40,13 @@ public class StartGame {
              compRes=diceObj.rollDice();
              counter++;
 
-             new GameBoard(sc).GameBoard(ranNum,compRes);
+            num= gameBoard.GameBoard(ranNum,compRes);
             // continue;
 
+         }
+         if(num==1)
+         {
+             return;
          }
          System.out.println("1.Roll the dice     2.exit");
          try {
@@ -67,7 +71,7 @@ public class StartGame {
 
 
 
-         new GameBoard(sc).GameBoard(ranNum,compRes);
+         gameBoard.GameBoard(ranNum,compRes);
          System.out.println("hey eureka you found it");
      }
 
